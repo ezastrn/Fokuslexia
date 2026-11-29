@@ -3,7 +3,10 @@ import { AppShell, type NavViewId } from './components/AppShell';
 import { SYNTHETIC_DOCUMENTS } from './data/syntheticDocuments';
 import { useReadingProfile } from './hooks/useReadingProfile';
 import type { DocumentLanguage, SampleDocumentId } from './types/documents';
+import { ArchitectureStatusView } from './views/ArchitectureStatusView';
+import { PdfFallbackDemoView } from './views/PdfFallbackDemoView';
 import { ReaderStudioView } from './views/ReaderStudioView';
+import { TypographyLabView } from './views/TypographyLabView';
 
 export function App() {
   const [activeView, setActiveView] = useState<NavViewId>('studio');
@@ -62,24 +65,29 @@ export function App() {
           onResetProfile={resetProfile}
           onOpenPdfFallbackDemo={() => setActiveView('pdf-fallback')}
         />
-      ) : (
-        <section className="bento-card" style={{ marginTop: 8 }}>
-          <h1 className="page-title" style={{ marginBottom: 8 }}>
-            {activeView === 'lab'
-              ? 'Focus & Typography Lab'
-              : activeView === 'pdf-fallback'
-                ? 'PDF Fallback Demo'
-                : 'Architecture & Build Status'}
-          </h1>
-          <p className="page-subtitle" style={{ marginBottom: 14 }}>
-            Dedicated view arriving in Action 7. Return to Reader Studio to test Before/Split/After
-            comparison and Module 5 fallback right now.
-          </p>
-          <button type="button" className="primary-dark-btn" onClick={() => setActiveView('studio')}>
-            Open Reader Studio
-          </button>
-        </section>
-      )}
+      ) : null}
+
+      {activeView === 'lab' ? (
+        <TypographyLabView
+          profile={profile}
+          activePresetId={activePresetId}
+          wcag={wcag}
+          storageAvailable={storageAvailable}
+          onUpdateField={updateField}
+          onApplyPreset={applyPreset}
+          onResetProfile={resetProfile}
+        />
+      ) : null}
+
+      {activeView === 'pdf-fallback' ? (
+        <PdfFallbackDemoView
+          profile={profile}
+          docLang={docLang}
+          onExitFocus={() => updateField('focusMode', 'off')}
+        />
+      ) : null}
+
+      {activeView === 'architecture' ? <ArchitectureStatusView /> : null}
     </AppShell>
   );
 }
