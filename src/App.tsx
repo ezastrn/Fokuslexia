@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { AppShell, type NavViewId } from './components/AppShell';
 import { ControlPanel } from './components/ControlPanel';
 import { WcagMonitorCard } from './components/WcagMonitorCard';
+import { getSyntheticDocument, SYNTHETIC_DOCUMENTS } from './data/syntheticDocuments';
 import { useReadingProfile } from './hooks/useReadingProfile';
 import { profileToSurfaceStyle } from './lib/presets';
+import type { DocumentLanguage, SampleDocumentId } from './types/documents';
 
 const VIEW_HEADINGS: Record<NavViewId, { title: string; subtitle: string }> = {
   studio: {
@@ -26,6 +28,8 @@ const VIEW_HEADINGS: Record<NavViewId, { title: string; subtitle: string }> = {
 
 export function App() {
   const [activeView, setActiveView] = useState<NavViewId>('studio');
+  const [selectedDocId, setSelectedDocId] = useState<SampleDocumentId>('bpjs-web');
+  const [docLang, setDocLang] = useState<DocumentLanguage>('id');
   const {
     profile,
     activePresetId,
@@ -38,6 +42,8 @@ export function App() {
   } = useReadingProfile();
 
   const heading = VIEW_HEADINGS[activeView];
+  const activeDoc = getSyntheticDocument(selectedDocId);
+  const localizedDoc = activeDoc.content[docLang];
   const surfaceStyle = profileToSurfaceStyle(profile);
 
   return (
@@ -45,11 +51,44 @@ export function App() {
       activeView={activeView}
       onSelectView={setActiveView}
       activeProfileLabel={activePresetLabel}
+      utilityRight={
+        <div className="segmented-control" role="group" aria-label="Synthetic sample documents">
+          {SYNTHETIC_DOCUMENTS.map((doc) => (
+            <button
+              key={doc.id}
+              type="button"
+              className={`segmented-btn ${selectedDocId === doc.id ? 'is-active' : ''}`}
+              aria-pressed={selectedDocId === doc.id}
+              onClick={() => setSelectedDocId(doc.id)}
+            >
+              {doc.shortLabel}
+            </button>
+          ))}
+        </div>
+      }
     >
       <section className="page-header" style={{ marginBottom: 16 }}>
         <div className="page-title-block">
           <h1 className="page-title">{heading.title}</h1>
           <p className="page-subtitle">{heading.subtitle}</p>
+        </div>
+        <div className="segmented-control" role="group" aria-label="Sample document language">
+          <button
+            type="button"
+            className={`segmented-btn ${docLang === 'id' ? 'is-active' : ''}`}
+            aria-pressed={docLang === 'id'}
+            onClick={() => setDocLang('id')}
+          >
+            Sample: ID
+          </button>
+          <button
+            type="button"
+            className={`segmented-btn ${docLang === 'en' ? 'is-active' : ''}`}
+            aria-pressed={docLang === 'en'}
+            onClick={() => setDocLang('en')}
+          >
+            Sample: EN
+          </button>
         </div>
       </section>
 
@@ -57,9 +96,9 @@ export function App() {
         <article className="bento-card bento-col-8">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Live Reading Surface Preview</h2>
+              <h2 className="card-title">{localizedDoc.title}</h2>
               <p className="card-subtitle">
-                Every control on the right updates --fx-* tokens and persists locally in real time.
+                {activeDoc.syntheticBadge} · {localizedDoc.documentCode}
               </p>
             </div>
             <span className="micro-badge micro-badge-lime tabular-nums">
@@ -91,14 +130,11 @@ export function App() {
                 textAlign: 'left',
               }}
             >
-              <p style={{ marginBottom: 'var(--fx-paragraph-spacing)' }}>
-                ReadingProfile parameters map directly to local CSS custom properties without
-                changing the source document or sending text to any remote server.
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                Switch between Dyslexia Spacing, ADHD Focus, and Warm Low-Glare presets to inspect
-                instant typography reflow and WCAG 2.2 SC 1.4.12 verification.
-              </p>
+              {localizedDoc.blocks.map((block) => (
+                <p key={block.id} style={{ marginBottom: 'var(--fx-paragraph-spacing)' }}>
+                  {block.text}
+                </p>
+              ))}
             </div>
           </div>
         </article>
@@ -112,7 +148,7 @@ export function App() {
             onApplyPreset={applyPreset}
             onReset={resetProfile}
           />
-          <WcagMonitorCard wcag={wcag} pipeline="pipeline-a-html" />
+          <WcagMonitorCard wcag={wcag} pipeline={activeDoc.pipeline} />
         </aside>
       </div>
     </AppShell>
