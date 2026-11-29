@@ -1,20 +1,24 @@
-/* Outer frame matching DESIGN.md Dual-Layer Calm Bento System */
 .app-frame {
   display: flex;
+  align-items: flex-start;
   min-height: 100vh;
   padding: var(--frame-padding);
   gap: 12px;
   background-color: var(--shell-frame);
 }
 
-/* Fixed dark sidebar on desktop */
+/* Sticky desktop rail keeps primary navigation and the local-privacy card above the fold. */
 .sidebar {
+  position: sticky;
+  top: var(--frame-padding);
+  height: calc(100vh - (var(--frame-padding) * 2));
+  overflow-y: auto;
   width: var(--sidebar-width);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px 8px 6px 8px;
+  padding: 12px 8px 6px 8px;
   color: var(--shell-white);
 }
 
@@ -150,7 +154,6 @@
   flex-shrink: 0;
 }
 
-/* Bottom-left 100% Free & Local card (replaces Upgrade to Pro cleanly) */
 .privacy-card {
   margin-top: 20px;
   padding: 18px 16px;
@@ -204,10 +207,10 @@
   transform: translateY(1px);
 }
 
-/* Main rounded light workspace */
 .workspace-canvas {
   flex: 1;
   min-width: 0;
+  min-height: calc(100vh - (var(--frame-padding) * 2));
   border-radius: var(--radius-workspace);
   background-color: var(--shell-canvas);
   padding: 20px 26px 24px 26px;
@@ -216,7 +219,6 @@
   gap: 16px;
 }
 
-/* Top utility bar */
 .utility-bar {
   display: flex;
   align-items: center;
@@ -257,6 +259,7 @@
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--shell-text-primary);
+  flex-wrap: wrap;
 }
 
 .status-pill-tag {
@@ -266,6 +269,7 @@
   color: var(--shell-text-primary);
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .status-pill-sep {
@@ -305,7 +309,6 @@
   background-color: var(--shell-border);
 }
 
-/* Page header row */
 .page-header {
   display: flex;
   align-items: flex-end;
@@ -335,7 +338,6 @@
   color: var(--shell-text-muted);
 }
 
-/* Segmented control pill bar */
 .segmented-control {
   display: inline-flex;
   align-items: center;
@@ -368,7 +370,6 @@
   color: var(--shell-white);
 }
 
-/* 12-column Bento grid */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -409,7 +410,6 @@
   min-width: 0;
 }
 
-/* Modular Bento cards */
 .bento-card {
   background-color: var(--shell-card);
   border: 1px solid var(--shell-border);
@@ -457,7 +457,6 @@
   color: var(--shell-nav-text);
 }
 
-/* Pill badges */
 .micro-badge {
   display: inline-flex;
   align-items: center;
@@ -491,7 +490,6 @@
   border: 1px solid var(--status-warn-border);
 }
 
-/* Modal dialog */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -596,7 +594,6 @@
   color: var(--shell-text-muted);
 }
 
-/* Mobile drawer backdrop */
 .drawer-backdrop {
   display: none;
 }
@@ -625,6 +622,7 @@
     top: 0;
     left: 0;
     bottom: 0;
+    height: 100vh;
     z-index: 140;
     width: min(290px, 86vw);
     padding: 18px 14px;

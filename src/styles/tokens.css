@@ -40,14 +40,12 @@
   --radius-control: 10px;
   --radius-pill: 999px;
 
-  /* Typography */
   --font-shell: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* Motion dial 1: fast 150ms feedback only, zero ambient loops */
+  /* Motion dial 1: fast 150ms transitions only, zero ambient loops. */
   --motion-fast: 150ms ease-out;
 
-  /* Layout dimensions */
   --sidebar-width: 244px;
   --frame-padding: 12px;
 }

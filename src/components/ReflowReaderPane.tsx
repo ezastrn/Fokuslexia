@@ -199,7 +199,7 @@ export function ReflowReaderPane({
             <button
               type="button"
               className="reader-mini-btn"
-              aria-label="Move focus up"
+              title="Move focus up (ArrowUp or K)"
               onClick={() => stepFocus(-1)}
               disabled={
                 profile.focusMode === 'paragraph'
@@ -212,7 +212,7 @@ export function ReflowReaderPane({
             <button
               type="button"
               className="reader-mini-btn"
-              aria-label="Move focus down"
+              title="Move focus down (ArrowDown or J)"
               onClick={() => stepFocus(1)}
               disabled={
                 profile.focusMode === 'paragraph'
