@@ -454,11 +454,16 @@
 
 .reader-block {
   position: relative;
+  z-index: 2;
   margin: 0 0 var(--fx-paragraph-spacing) 0;
   padding: 6px 12px 6px 14px;
   border-left: 3px solid transparent;
   border-radius: 6px;
   transition: opacity var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.reader-block.is-focus-interactive {
+  cursor: pointer;
 }
 
 .reader-block:last-child {
@@ -496,7 +501,7 @@
 
 /* Line Focus Mode: spotlight overlay aligned to Range.getClientRects() */
 .reader-blocks-list.is-line-focus .reader-block {
-  opacity: 0.76;
+  opacity: var(--fx-dim-opacity);
 }
 
 .reader-blocks-list.is-line-focus .reader-block.is-line-host {
@@ -505,8 +510,8 @@
 
 .line-spotlight-band {
   position: absolute;
-  left: -8px;
-  right: -8px;
+  left: -6px;
+  right: -6px;
   pointer-events: none;
   border-left: 3px solid var(--fx-line-band-border);
   background-color: var(--fx-line-band-bg);
