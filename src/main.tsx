@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/shell.css';
 import './styles/controls.css';
+import './styles/reader.css';
 import { App } from './App';
 
 const rootEl = document.getElementById('root');
