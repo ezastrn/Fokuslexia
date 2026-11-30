@@ -1,18 +1,23 @@
 /* Layer 1: Dual-Layer Calm Bento Shell tokens (adapted from DESIGN.md) */
 :root {
   --shell-frame: #18191c;
-  --shell-surface-dark: #222428;
-  --shell-surface-dark-hover: #2d3037;
-  --shell-surface-dark-border: #353942;
-  --shell-canvas: #f2f3f5;
+  --shell-surface-dark: #1f2126;
+  --shell-surface-dark-elevated: #292c33;
+  --shell-surface-dark-hover: #2d3139;
+  --shell-surface-dark-border: rgba(255, 255, 255, 0.08);
+  --shell-canvas: #ecedf0;
   --shell-card: #ffffff;
-  --shell-card-subtle: #f7f8fa;
-  --shell-border: #e4e6eb;
+  --shell-card-subtle: #f5f6f8;
+  --shell-tray: #f1f2f5;
+  --shell-border: rgba(20, 21, 24, 0.065);
+  --shell-border-subtle: rgba(20, 21, 24, 0.08);
   --shell-border-control: #858a96;
   --shell-border-control-canvas: #767b87;
+  --shell-shadow-card: 0 1px 2px rgba(20, 21, 24, 0.03), 0 10px 28px rgba(20, 21, 24, 0.03);
+  --shell-shadow-pill: 0 2px 10px rgba(20, 21, 24, 0.045);
   --shell-text-primary: #141518;
-  --shell-text-muted: #5f636e;
-  --shell-nav-text: #c7cbd4;
+  --shell-text-muted: #585c67;
+  --shell-nav-text: #c2c6d0;
   --shell-white: #ffffff;
 
   /* Micro-accents: always paired with dark ink #141518 for >= 10:1 WCAG AAA contrast */
@@ -28,26 +33,23 @@
   --status-error-bg: #fef2f2;
   --status-error-fg: #991b1b;
   --status-error-border: #dc2626;
-  --status-info-bg: #eef2ff;
-  --status-info-fg: #1e3a8a;
-  --status-info-border: #4f46e5;
 
   /* Deliberate radius hierarchy (R-11) */
-  --radius-workspace: 28px;
-  --radius-card: 22px;
-  --radius-callout: 20px;
-  --radius-inner: 14px;
-  --radius-control: 10px;
+  --radius-workspace: 30px;
+  --radius-card: 26px;
+  --radius-callout: 24px;
+  --radius-inner: 18px;
+  --radius-control: 12px;
   --radius-pill: 999px;
 
-  --font-shell: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-shell: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
   /* Motion dial 1: fast 150ms transitions only, zero ambient loops. */
   --motion-fast: 150ms ease-out;
 
-  --sidebar-width: 244px;
-  --frame-padding: 12px;
+  --sidebar-width: 262px;
+  --frame-padding: 14px;
 }
 
 /* Layer 2: Strictly scoped Active Reading Surface (--fx-*) tokens */
@@ -65,48 +67,44 @@
   --fx-bg: #fbf7ee;
   --fx-fg: #1e1d1a;
   --fx-fg-muted: #4b473e;
-  --fx-border: #e3dac6;
+  --fx-border: #e7decb;
   --fx-focus-bar: #18191c;
   --fx-focus-bg: rgba(24, 25, 28, 0.045);
-  --fx-line-band-bg: rgba(24, 25, 28, 0.085);
+  --fx-line-band-bg: rgba(24, 25, 28, 0.08);
   --fx-line-band-border: #18191c;
-  --fx-callout-bg: #f3ecdc;
 }
 
 [data-fx-surface][data-fx-theme='warm-cream'] {
   --fx-bg: #fbf7ee;
   --fx-fg: #1e1d1a;
   --fx-fg-muted: #4b473e;
-  --fx-border: #e3dac6;
+  --fx-border: #e7decb;
   --fx-focus-bar: #18191c;
   --fx-focus-bg: rgba(24, 25, 28, 0.045);
-  --fx-line-band-bg: rgba(24, 25, 28, 0.085);
+  --fx-line-band-bg: rgba(24, 25, 28, 0.08);
   --fx-line-band-border: #18191c;
-  --fx-callout-bg: #f3ecdc;
 }
 
 [data-fx-surface][data-fx-theme='soft-peach'] {
   --fx-bg: #fdeee2;
   --fx-fg: #1f1b18;
   --fx-fg-muted: #52463d;
-  --fx-border: #e9d1be;
+  --fx-border: #ebd4c2;
   --fx-focus-bar: #18191c;
   --fx-focus-bg: rgba(31, 27, 24, 0.05);
-  --fx-line-band-bg: rgba(31, 27, 24, 0.085);
+  --fx-line-band-bg: rgba(31, 27, 24, 0.08);
   --fx-line-band-border: #18191c;
-  --fx-callout-bg: #f6e1d0;
 }
 
 [data-fx-surface][data-fx-theme='high-contrast-light'] {
   --fx-bg: #ffffff;
   --fx-fg: #111111;
   --fx-fg-muted: #3d4047;
-  --fx-border: #d0d4dc;
+  --fx-border: #d8dce4;
   --fx-focus-bar: #111111;
   --fx-focus-bg: rgba(17, 17, 17, 0.04);
-  --fx-line-band-bg: rgba(17, 17, 17, 0.08);
+  --fx-line-band-bg: rgba(17, 17, 17, 0.075);
   --fx-line-band-border: #111111;
-  --fx-callout-bg: #f4f5f7;
 }
 
 [data-fx-surface][data-fx-theme='soft-dark'] {
@@ -118,7 +116,6 @@
   --fx-focus-bg: rgba(215, 245, 97, 0.07);
   --fx-line-band-bg: rgba(215, 245, 97, 0.14);
   --fx-line-band-border: #d7f561;
-  --fx-callout-bg: #272930;
 }
 
 @media (prefers-reduced-motion: reduce) {

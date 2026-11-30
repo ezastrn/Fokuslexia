@@ -13,15 +13,16 @@ export function BeforeDocumentPane({
 }: BeforeDocumentPaneProps) {
   const localized = doc.content[language];
   const isPdf = doc.kind !== 'web-article';
+  const compactUrl = doc.simulatedUrl.replace(/^https?:\/\//, '').replace(/^chrome-extension:\/\//, '');
 
   return (
     <section className="sim-frame" aria-label={`Native before view of ${localized.title}`}>
       <div className={`sim-frame-bar ${isPdf ? 'is-pdf-chrome' : ''}`}>
         <span className="sim-frame-tag">
-          {nativeFallbackActive ? 'Native PDF Viewer (Safe Fallback)' : 'Before: Native View'}
+          {nativeFallbackActive ? 'Native PDF Viewer' : 'Before: Native'}
         </span>
         <span className="sim-url-pill" title={doc.simulatedUrl}>
-          {doc.simulatedUrl}
+          {compactUrl}
         </span>
       </div>
 

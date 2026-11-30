@@ -1,5 +1,5 @@
-import type { ActivePipelineId, WcagValidationResult } from '../types/profile';
-import { AlertIcon, CheckCircleIcon } from './Icons';
+import type { ActivePipelineId, WcagCheckItem, WcagValidationResult } from '../types/profile';
+import { AlertIcon, CheckCircleIcon, ShieldLocalIcon } from './Icons';
 
 interface WcagMonitorCardProps {
   wcag: WcagValidationResult;
@@ -25,8 +25,17 @@ const PIPELINE_LABELS: Record<ActivePipelineId, { name: string; detail: string }
   },
 };
 
+const SHORT_LABELS: Record<WcagCheckItem['id'], string> = {
+  lineHeight: 'Line',
+  paragraphSpacingEm: 'Para',
+  letterSpacingEm: 'Letter',
+  wordSpacingEm: 'Word',
+  maxWidthCh: 'Width',
+};
+
 export function WcagMonitorCard({ wcag, pipeline }: WcagMonitorCardProps) {
   const pipelineInfo = PIPELINE_LABELS[pipeline];
+  const [contrastNum, contrastGrade] = wcag.themeContrastLabel.split(' ');
 
   return (
     <section
@@ -35,11 +44,16 @@ export function WcagMonitorCard({ wcag, pipeline }: WcagMonitorCardProps) {
       aria-labelledby="wcag-monitor-heading"
     >
       <div className="monitor-headline-row">
-        <div>
-          <h2 id="wcag-monitor-heading" className="card-title">
-            Live WCAG 1.4.12 &amp; Pipeline
-          </h2>
-          <p className="card-subtitle">Deterministic parameter check from active sliders</p>
+        <div className="card-title-group">
+          <span className="card-icon-badge" aria-hidden="true">
+            <ShieldLocalIcon />
+          </span>
+          <div>
+            <h2 id="wcag-monitor-heading" className="card-title">
+              WCAG 1.4.12 Monitor
+            </h2>
+            <p className="card-subtitle">Live slider spacing telemetry</p>
+          </div>
         </div>
         <span
           className={`micro-badge tabular-nums ${
@@ -51,71 +65,76 @@ export function WcagMonitorCard({ wcag, pipeline }: WcagMonitorCardProps) {
           ) : (
             <AlertIcon width={14} height={14} />
           )}
-          <span>
-            {wcag.wcagPassCount}/{wcag.wcagTotal} {wcag.allWcagPass ? 'WCAG PASS' : 'Below Floor'}
-          </span>
+          <span>{wcag.allWcagPass ? 'WCAG PASS' : 'Below Floor'}</span>
         </span>
       </div>
 
       <div className="monitor-kpi-row">
-        <div className="monitor-kpi-box">
-          <span className="monitor-kpi-label">
+        <div className="monitor-kpi-stat">
+          <div className="monitor-kpi-primary">
             <span className="monitor-kpi-bar monitor-kpi-bar-lime" aria-hidden="true" />
-            Active Pipeline
-          </span>
-          <span className="monitor-kpi-value">{pipelineInfo.name}</span>
-          <span style={{ fontSize: '0.72rem', color: 'var(--shell-nav-text)' }}>
-            {pipelineInfo.detail}
-          </span>
+            <span className="monitor-kpi-big tabular-nums">
+              {wcag.wcagPassCount}/{wcag.wcagTotal}
+            </span>
+          </div>
+          <span className="monitor-kpi-caption">SC 1.4.12 Criteria</span>
         </div>
 
-        <div className="monitor-kpi-box">
-          <span className="monitor-kpi-label">
+        <div className="monitor-kpi-stat">
+          <div className="monitor-kpi-primary">
             <span className="monitor-kpi-bar monitor-kpi-bar-lavender" aria-hidden="true" />
-            Surface Contrast
-          </span>
-          <span className="monitor-kpi-value tabular-nums">{wcag.themeContrastLabel}</span>
-          <span style={{ fontSize: '0.72rem', color: 'var(--shell-nav-text)' }}>
-            Left-aligned, zero glare
-          </span>
+            <span className="monitor-kpi-big tabular-nums">
+              {contrastNum}
+              <span className="monitor-kpi-unit">{contrastGrade}</span>
+            </span>
+          </div>
+          <span className="monitor-kpi-caption">Surface Contrast</span>
         </div>
       </div>
 
-      <ul className="monitor-checks-list" aria-label="WCAG 2.2 SC 1.4.12 spacing criteria">
+      <div
+        className="monitor-bars-stage"
+        role="list"
+        aria-label="WCAG 2.2 SC 1.4.12 spacing criteria bars"
+      >
         {wcag.checks.map((check) => {
-          const fillClass = !check.passed
+          const isBda = check.standard === 'BDA 2023';
+          const pillarClass = !check.passed
             ? 'is-warn'
-            : check.standard === 'WCAG 1.4.12'
-              ? 'is-wcag-pass'
-              : 'is-bda-pass';
+            : isBda
+              ? 'is-bda-pass'
+              : 'is-wcag-pass';
+          const badgeClass = !check.passed ? 'is-warn' : isBda ? 'is-bda' : 'is-pass';
+          const heightPct = Math.max(18, check.ratioPercent);
 
           return (
-            <li key={check.id} className="monitor-check-row">
-              <div className="monitor-check-top">
-                <span className="monitor-check-name">{check.label}</span>
-                <div className="monitor-check-values tabular-nums">
-                  <span>
-                    {check.currentDisplay} ({check.requirement})
-                  </span>
-                  <span className={`monitor-check-state ${check.passed ? 'is-pass' : 'is-warn'}`}>
-                    {check.passed ? 'PASS' : 'LOW'}
-                  </span>
-                </div>
-              </div>
-              <div className="monitor-bar-track" aria-hidden="true">
+            <div
+              key={check.id}
+              className="monitor-bar-col"
+              role="listitem"
+              title={`${check.label}: ${check.currentDisplay} (target ${check.requirement})`}
+            >
+              <span className="monitor-bar-reading tabular-nums">{check.currentDisplay}</span>
+              <div className="monitor-bar-capsule" aria-hidden="true">
                 <div
-                  className={`monitor-bar-fill ${fillClass}`}
-                  style={{ width: `${Math.max(8, check.ratioPercent)}%` }}
+                  className={`monitor-bar-pillar ${pillarClass}`}
+                  style={{ height: `${heightPct}%` }}
                 />
               </div>
-            </li>
+              <span className="monitor-bar-label">{SHORT_LABELS[check.id]}</span>
+              <span className={`monitor-bar-state ${badgeClass}`}>
+                {check.passed ? (isBda ? 'BDA' : 'PASS') : 'LOW'}
+              </span>
+            </div>
           );
         })}
-      </ul>
+      </div>
 
-      <div className="monitor-footer tabular-nums">
-        <span>Network audit: 0 External Requests</span>
-        <span>Profile: On-device only</span>
+      <div className="monitor-pipeline-strip tabular-nums">
+        <span className="monitor-pipeline-name">
+          {pipelineInfo.name} · {pipelineInfo.detail}
+        </span>
+        <span className="monitor-pipeline-meta">0 External Requests</span>
       </div>
     </section>
   );

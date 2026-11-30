@@ -94,6 +94,7 @@ npm run preview
 
 ## Third-Party Licenses & Font Attribution
 
+- **Plus Jakarta Sans Font Family:** Licensed under the SIL Open Font License 1.1 (`public/fonts/LICENSE-PLUS-JAKARTA-SANS.txt`).
 - **Lexend Font Family:** Licensed under the SIL Open Font License 1.1 (`public/fonts/LICENSE-LEXEND.txt`).
 - **OpenDyslexic Font Family:** Licensed under the SIL Open Font License 1.1 (`public/fonts/LICENSE-OPENDYSLEXIC.txt`).
 - **Core Runtime & Tooling:** React (MIT), TypeScript (Apache-2.0), Vite (MIT).

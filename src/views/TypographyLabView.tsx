@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SemanticBlock } from '../types/documents';
 import type { PresetId, ReadingProfile, WcagValidationResult } from '../types/profile';
 import { ControlPanel } from '../components/ControlPanel';
+import { ReaderIcon } from '../components/Icons';
 import { ReflowReaderPane } from '../components/ReflowReaderPane';
 import { WcagMonitorCard } from '../components/WcagMonitorCard';
 
@@ -122,7 +123,7 @@ export function TypographyLabView({
 
   return (
     <>
-      <section className="page-header" style={{ marginBottom: 16 }}>
+      <section className="page-header">
         <div className="page-title-block">
           <h1 className="page-title">Focus &amp; Typography Lab</h1>
           <p className="page-subtitle">
@@ -133,16 +134,21 @@ export function TypographyLabView({
       </section>
 
       <div className="bento-grid">
-        <div className="bento-col-7" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="bento-col-7" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <section className="bento-card" aria-labelledby="lab-input-heading">
             <div className="card-header">
-              <div>
-                <h2 id="lab-input-heading" className="card-title">
-                  Local Text Paste Sandbox
-                </h2>
-                <p className="card-subtitle">
-                  Separate paragraphs with blank lines or start lines with a hyphen (-) for list items.
-                </p>
+              <div className="card-title-group">
+                <span className="card-icon-badge" aria-hidden="true">
+                  <ReaderIcon />
+                </span>
+                <div>
+                  <h2 id="lab-input-heading" className="card-title">
+                    Local Text Paste Sandbox
+                  </h2>
+                  <p className="card-subtitle">
+                    Separate paragraphs with blank lines or start lines with a hyphen (-) for list items.
+                  </p>
+                </div>
               </div>
               <span className="micro-badge micro-badge-neutral tabular-nums">
                 {wordCount} words · {charCount.toLocaleString()} / {MAX_LOCAL_CHARS.toLocaleString()} chars

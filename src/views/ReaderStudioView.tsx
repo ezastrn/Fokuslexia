@@ -5,6 +5,7 @@ import { getSyntheticDocument } from '../data/syntheticDocuments';
 import { evaluatePdfHeuristics } from '../lib/pdfHeuristics';
 import { BeforeDocumentPane } from '../components/BeforeDocumentPane';
 import { ControlPanel } from '../components/ControlPanel';
+import { ReaderIcon } from '../components/Icons';
 import { Module5FallbackBanner } from '../components/Module5FallbackBanner';
 import { ReflowReaderPane } from '../components/ReflowReaderPane';
 import { WcagMonitorCard } from '../components/WcagMonitorCard';
@@ -89,7 +90,7 @@ export function ReaderStudioView({
 
   return (
     <>
-      <section className="page-header" style={{ marginBottom: 16 }}>
+      <section className="page-header">
         <div className="page-title-block">
           <h1 className="page-title">Reader Studio</h1>
           <p className="page-subtitle">
@@ -132,8 +133,20 @@ export function ReaderStudioView({
       <div className="bento-grid">
         <section className="bento-card studio-stage-card bento-col-8" aria-label="Document comparison stage">
           <div className="studio-stage-toolbar">
-            <div className="studio-stage-meta">
-              <span className="micro-badge micro-badge-neutral">{activeDoc.syntheticBadge}</span>
+            <div className="card-title-group">
+              <span className="card-icon-badge" aria-hidden="true">
+                <ReaderIcon />
+              </span>
+              <div>
+                <h2 className="card-title">{activeDoc.pillLabel}</h2>
+                <p className="card-subtitle">
+                  {activeDoc.syntheticBadge}
+                  {!fokuslexiaEnabled ? ' · Fokuslexia Bypassed' : ''}
+                </p>
+              </div>
+            </div>
+
+            <div className="studio-stage-actions">
               <span className="micro-badge micro-badge-lavender">
                 {activeDoc.kind === 'web-article'
                   ? 'Pipeline A: HTML'
@@ -141,13 +154,7 @@ export function ReaderStudioView({
                     ? 'Pipeline B: Text PDF'
                     : 'Module 5: Scanned PDF'}
               </span>
-              {!fokuslexiaEnabled ? (
-                <span className="micro-badge micro-badge-warn">Fokuslexia Bypassed</span>
-              ) : null}
-            </div>
-
-            <div className="studio-stage-actions">
-              <div className="segmented-control" role="group" aria-label="Synthetic document language">
+              <div className="segmented-control is-tray" role="group" aria-label="Synthetic document language">
                 <button
                   type="button"
                   className={`segmented-btn ${docLang === 'id' ? 'is-active' : ''}`}

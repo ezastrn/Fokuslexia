@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { FocusMode, PresetId, ReaderFontFamily, ReadingProfile } from '../types/profile';
 import {
   EVIDENCE_PRESETS,
@@ -6,7 +7,7 @@ import {
   READING_THEMES,
 } from '../lib/presets';
 import { WCAG_FLOORS } from '../lib/wcagValidator';
-import { FocusTargetIcon, ResetIcon } from './Icons';
+import { FocusTargetIcon, ResetIcon, SlidersIcon } from './Icons';
 
 interface ControlPanelProps {
   profile: ReadingProfile;
@@ -25,6 +26,11 @@ const FOCUS_OPTIONS: { id: FocusMode; label: string }[] = [
   { id: 'paragraph', label: 'Paragraph' },
 ];
 
+function sliderFillStyle(value: number, min: number, max: number): CSSProperties {
+  const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
+  return { '--slider-pct': `${pct.toFixed(1)}%` } as CSSProperties;
+}
+
 export function ControlPanel({
   profile,
   activePresetId,
@@ -40,15 +46,20 @@ export function ControlPanel({
   return (
     <section className="bento-card" aria-labelledby={`${idPrefix}-controls-heading`}>
       <div className="card-header">
-        <div>
-          <h2 id={`${idPrefix}-controls-heading`} className="card-title">
-            Reading Profile Controls
-          </h2>
-          <p className="card-subtitle">
-            {storageAvailable
-              ? 'Saved locally via localStorage (maps 1:1 to chrome.storage.local)'
-              : 'Session RAM active (localStorage blocked by browser)'}
-          </p>
+        <div className="card-title-group">
+          <span className="card-icon-badge" aria-hidden="true">
+            <SlidersIcon />
+          </span>
+          <div>
+            <h2 id={`${idPrefix}-controls-heading`} className="card-title">
+              Reading Profile
+            </h2>
+            <p className="card-subtitle">
+              {storageAvailable
+                ? 'Saved locally (1:1 chrome.storage.local)'
+                : 'Session RAM active (storage restricted)'}
+            </p>
+          </div>
         </div>
         <button type="button" className="reset-link-btn" onClick={onReset}>
           <ResetIcon width={14} height={14} />
@@ -82,7 +93,7 @@ export function ControlPanel({
         <p className="preset-evidence-note">
           {activePresetDef
             ? `${activePresetDef.shortGoal} (${activePresetDef.evidenceRef}).`
-            : 'Custom profile tuned manually; WCAG 1.4.12 monitor tracks compliance live.'}
+            : 'Custom profile tuned manually; WCAG 1.4.12 monitor updates live.'}
         </p>
       </div>
 
@@ -94,7 +105,11 @@ export function ControlPanel({
               Focus Mode
             </span>
           </h3>
-          <span className="micro-badge micro-badge-lavender">
+          <span
+            className={`micro-badge ${
+              profile.focusMode !== 'off' ? 'micro-badge-lavender' : 'micro-badge-neutral'
+            }`}
+          >
             {profile.focusMode === 'off'
               ? 'Inactive'
               : profile.focusMode === 'line'
@@ -133,7 +148,12 @@ export function ControlPanel({
             <input
               id={`${idPrefix}-dim-opacity`}
               type="range"
-              className="range-input"
+              className="range-input is-lavender"
+              style={sliderFillStyle(
+                profile.dimOpacity,
+                PROFILE_BOUNDS.dimOpacity.min,
+                PROFILE_BOUNDS.dimOpacity.max
+              )}
               min={PROFILE_BOUNDS.dimOpacity.min}
               max={PROFILE_BOUNDS.dimOpacity.max}
               step={PROFILE_BOUNDS.dimOpacity.step}
@@ -179,6 +199,11 @@ export function ControlPanel({
               id={`${idPrefix}-font-size`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.fontSizePx,
+                PROFILE_BOUNDS.fontSizePx.min,
+                PROFILE_BOUNDS.fontSizePx.max
+              )}
               min={PROFILE_BOUNDS.fontSizePx.min}
               max={PROFILE_BOUNDS.fontSizePx.max}
               step={PROFILE_BOUNDS.fontSizePx.step}
@@ -204,6 +229,11 @@ export function ControlPanel({
               id={`${idPrefix}-line-height`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.lineHeight,
+                PROFILE_BOUNDS.lineHeight.min,
+                PROFILE_BOUNDS.lineHeight.max
+              )}
               min={PROFILE_BOUNDS.lineHeight.min}
               max={PROFILE_BOUNDS.lineHeight.max}
               step={PROFILE_BOUNDS.lineHeight.step}
@@ -232,6 +262,11 @@ export function ControlPanel({
               id={`${idPrefix}-letter-spacing`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.letterSpacingEm,
+                PROFILE_BOUNDS.letterSpacingEm.min,
+                PROFILE_BOUNDS.letterSpacingEm.max
+              )}
               min={PROFILE_BOUNDS.letterSpacingEm.min}
               max={PROFILE_BOUNDS.letterSpacingEm.max}
               step={PROFILE_BOUNDS.letterSpacingEm.step}
@@ -260,6 +295,11 @@ export function ControlPanel({
               id={`${idPrefix}-word-spacing`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.wordSpacingEm,
+                PROFILE_BOUNDS.wordSpacingEm.min,
+                PROFILE_BOUNDS.wordSpacingEm.max
+              )}
               min={PROFILE_BOUNDS.wordSpacingEm.min}
               max={PROFILE_BOUNDS.wordSpacingEm.max}
               step={PROFILE_BOUNDS.wordSpacingEm.step}
@@ -288,6 +328,11 @@ export function ControlPanel({
               id={`${idPrefix}-paragraph-spacing`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.paragraphSpacingEm,
+                PROFILE_BOUNDS.paragraphSpacingEm.min,
+                PROFILE_BOUNDS.paragraphSpacingEm.max
+              )}
               min={PROFILE_BOUNDS.paragraphSpacingEm.min}
               max={PROFILE_BOUNDS.paragraphSpacingEm.max}
               step={PROFILE_BOUNDS.paragraphSpacingEm.step}
@@ -308,6 +353,11 @@ export function ControlPanel({
               id={`${idPrefix}-max-width`}
               type="range"
               className="range-input"
+              style={sliderFillStyle(
+                profile.maxWidthCh,
+                PROFILE_BOUNDS.maxWidthCh.min,
+                PROFILE_BOUNDS.maxWidthCh.max
+              )}
               min={PROFILE_BOUNDS.maxWidthCh.min}
               max={PROFILE_BOUNDS.maxWidthCh.max}
               step={PROFILE_BOUNDS.maxWidthCh.step}

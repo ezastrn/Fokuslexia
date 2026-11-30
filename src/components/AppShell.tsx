@@ -150,6 +150,11 @@ export function AppShell({
           <p className="privacy-card-body">
             Zero server upload. All reading profiles stay on your device.
           </p>
+          <div className="privacy-card-motif tabular-nums">
+            <span>0 API calls</span>
+            <span aria-hidden="true">·</span>
+            <span>On-device only</span>
+          </div>
           <button
             type="button"
             className="privacy-card-btn"

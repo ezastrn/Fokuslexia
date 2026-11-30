@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { DocumentLanguage, PdfHeuristicMetrics } from '../types/documents';
 import type { ReadingProfile } from '../types/profile';
 import { getSyntheticDocument } from '../data/syntheticDocuments';
 import { evaluatePdfHeuristics, PDF_HEURISTIC_THRESHOLDS } from '../lib/pdfHeuristics';
 import { BeforeDocumentPane } from '../components/BeforeDocumentPane';
-import { CheckCircleIcon } from '../components/Icons';
+import { CheckCircleIcon, PdfFallbackIcon } from '../components/Icons';
 import { Module5FallbackBanner } from '../components/Module5FallbackBanner';
 import { ReflowReaderPane } from '../components/ReflowReaderPane';
 
@@ -115,13 +115,18 @@ export function PdfFallbackDemoView({
         <div className="bento-col-7" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <section className="bento-card" aria-labelledby="module5-sim-heading">
             <div className="card-header">
-              <div>
-                <h2 id="module5-sim-heading" className="card-title">
-                  Heuristic Gate Simulator
-                </h2>
-                <p className="card-subtitle">
-                  Pick a preset scenario or drag thresholds directly to observe Module 5 gating behavior.
-                </p>
+              <div className="card-title-group">
+                <span className="card-icon-badge" aria-hidden="true">
+                  <PdfFallbackIcon />
+                </span>
+                <div>
+                  <h2 id="module5-sim-heading" className="card-title">
+                    Heuristic Gate Simulator
+                  </h2>
+                  <p className="card-subtitle">
+                    Pick a preset scenario or drag thresholds directly to observe Module 5 gating behavior.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -162,6 +167,7 @@ export function PdfFallbackDemoView({
                   id="pdf-chars-slider"
                   type="range"
                   className="range-input"
+                  style={{ '--slider-pct': `${(charsPerPage / 2000) * 100}%` } as CSSProperties}
                   min={0}
                   max={2000}
                   step={4}
@@ -192,7 +198,8 @@ export function PdfFallbackDemoView({
                 <input
                   id="pdf-variance-slider"
                   type="range"
-                  className="range-input"
+                  className="range-input is-lavender"
+                  style={{ '--slider-pct': `${(columnVariancePercent / 80) * 100}%` } as CSSProperties}
                   min={0}
                   max={80}
                   step={1}

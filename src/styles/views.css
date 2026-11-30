@@ -1,18 +1,24 @@
 .lab-textarea {
   width: 100%;
-  min-height: 132px;
-  padding: 12px 14px;
-  border-radius: var(--radius-control);
+  min-height: 140px;
+  padding: 14px 16px;
+  border-radius: 14px;
   border: 1px solid var(--shell-border-control);
-  background-color: var(--shell-card);
+  background-color: var(--shell-card-subtle);
   color: var(--shell-text-primary);
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.55;
   resize: vertical;
+  transition: border-color var(--motion-fast), background-color var(--motion-fast);
 }
 
 .lab-textarea:hover {
+  background-color: var(--shell-card);
   border-color: var(--shell-text-primary);
+}
+
+.lab-textarea:focus {
+  background-color: var(--shell-card);
 }
 
 .lab-toolbar {
@@ -21,7 +27,7 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .lab-btn-group {
@@ -38,14 +44,14 @@
 
 /* Explicit UI states (R-27: empty, loading, error) */
 .ui-state-box {
-  padding: 26px 22px;
-  border-radius: var(--radius-inner);
-  border: 1px dashed var(--shell-border-control);
+  padding: 28px 24px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--shell-border-control);
   background-color: var(--shell-card-subtle);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ui-state-box.is-error {
@@ -56,14 +62,14 @@
 
 .ui-state-box.is-loading {
   border-style: solid;
-  border-color: var(--shell-border-control);
+  border-color: var(--shell-border-subtle);
   background-color: var(--shell-card-subtle);
 }
 
 .ui-state-title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--shell-text-primary);
 }
 
@@ -74,6 +80,7 @@
 .ui-state-desc {
   margin: 0;
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--shell-text-muted);
   max-width: 58ch;
 }
@@ -86,23 +93,26 @@
 .scenario-btn-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background-color: var(--shell-tray);
+  margin-bottom: 18px;
 }
 
 .heuristic-sliders-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding: 14px;
-  border-radius: var(--radius-inner);
-  background-color: var(--shell-canvas);
-  margin-bottom: 14px;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background-color: var(--shell-card-subtle);
+  margin-bottom: 16px;
 }
 
 .heuristic-verdict-pass {
-  padding: 14px 16px;
-  border-radius: var(--radius-inner);
+  padding: 16px 18px;
+  border-radius: 18px;
   background-color: #f4fae0;
   border: 1px solid #6b7d1e;
   color: var(--shell-text-primary);
@@ -123,10 +133,10 @@
 }
 
 .gate-rule-item {
-  padding: 12px 14px;
-  border-radius: var(--radius-inner);
-  background-color: var(--shell-frame);
-  border: 1px solid var(--shell-surface-dark-border);
+  padding: 14px 16px;
+  border-radius: 16px;
+  background-color: #17191d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -136,22 +146,23 @@
 .gate-rule-title {
   display: block;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--shell-white);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .gate-rule-detail {
   display: block;
   font-size: 0.78rem;
   color: var(--shell-nav-text);
+  line-height: 1.45;
 }
 
 /* Architecture & Status view */
 .milestone-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .milestone-grid.is-filtered-single {
@@ -161,7 +172,7 @@
 .milestone-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .milestone-list {
@@ -170,22 +181,23 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .milestone-item {
-  padding: 10px 12px;
-  border-radius: var(--radius-inner);
-  background-color: var(--shell-canvas);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--shell-card-subtle);
   font-size: 0.84rem;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--shell-text-primary);
 }
 
 .milestone-item strong {
   display: block;
   font-size: 0.84rem;
-  margin-bottom: 2px;
+  font-weight: 600;
+  margin-bottom: 3px;
 }
 
 .milestone-item span {
@@ -202,8 +214,8 @@
 .pipeline-table th,
 .pipeline-table td {
   text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--shell-surface-dark-border);
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   vertical-align: top;
 }
 
@@ -223,14 +235,14 @@
 
 .privacy-audit-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 .privacy-audit-tile {
-  padding: 14px;
-  border-radius: var(--radius-inner);
-  background-color: var(--shell-canvas);
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--shell-card-subtle);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -239,22 +251,19 @@
 .privacy-audit-label {
   font-size: 0.76rem;
   color: var(--shell-text-muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .privacy-audit-value {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--shell-text-primary);
 }
 
 @media (max-width: 1120px) {
   .milestone-grid {
     grid-template-columns: 1fr;
-  }
-
-  .privacy-audit-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

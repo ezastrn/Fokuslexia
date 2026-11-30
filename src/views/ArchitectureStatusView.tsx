@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShieldLocalIcon } from '../components/Icons';
+import { ArchitectureIcon, ShieldLocalIcon } from '../components/Icons';
 
 type MilestoneFilter = 'all' | 'completed' | 'mv3' | 'final-day';
 
@@ -94,7 +94,7 @@ export function ArchitectureStatusView() {
 
   return (
     <>
-      <section className="page-header" style={{ marginBottom: 16 }}>
+      <section className="page-header">
         <div className="page-title-block">
           <h1 className="page-title">Architecture &amp; Build Status</h1>
           <p className="page-subtitle">
@@ -152,13 +152,18 @@ export function ArchitectureStatusView() {
 
         <section className="bento-card-dark bento-col-7" data-dark-surface="" aria-labelledby="dual-pipeline-heading">
           <div className="card-header">
-            <div>
-              <h2 id="dual-pipeline-heading" className="card-title">
-                Dual-Pipeline Shared Profile Architecture
-              </h2>
-              <p className="card-subtitle">
-                One ReadingProfile schema powers both HTML articles and text-based PDFs without server processing.
-              </p>
+            <div className="card-title-group">
+              <span className="card-icon-badge" aria-hidden="true">
+                <ArchitectureIcon />
+              </span>
+              <div>
+                <h2 id="dual-pipeline-heading" className="card-title">
+                  Dual-Pipeline Shared Profile Architecture
+                </h2>
+                <p className="card-subtitle">
+                  One ReadingProfile schema powers both HTML articles and text-based PDFs without server processing.
+                </p>
+              </div>
             </div>
             <span className="micro-badge micro-badge-lime">1:1 Schema Parity</span>
           </div>
@@ -214,7 +219,9 @@ export function ArchitectureStatusView() {
         <section className="bento-card bento-col-5" aria-labelledby="privacy-guarantee-heading">
           <div className="card-header">
             <div className="card-title-group">
-              <ShieldLocalIcon />
+              <span className="card-icon-badge" aria-hidden="true">
+                <ShieldLocalIcon />
+              </span>
               <h2 id="privacy-guarantee-heading" className="card-title">
                 100% On-Device Privacy Audit
               </h2>
