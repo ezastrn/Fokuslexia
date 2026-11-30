@@ -129,12 +129,12 @@ export function ArchitectureStatusView() {
           <div className={`milestone-grid ${visibleGroups.length === 1 ? 'is-filtered-single' : ''}`}>
             {visibleGroups.map((group) => (
               <article key={group.id} className="bento-card milestone-card">
-                <div className="card-header" style={{ marginBottom: 4 }}>
+                <div className="milestone-card-top">
+                  <span className={`micro-badge ${group.badgeClass}`}>{group.badgeText}</span>
                   <div>
                     <h2 className="card-title">{group.title}</h2>
                     <p className="card-subtitle">{group.timeframe}</p>
                   </div>
-                  <span className={`micro-badge ${group.badgeClass}`}>{group.badgeText}</span>
                 </div>
 
                 <ul className="milestone-list">
@@ -168,7 +168,7 @@ export function ArchitectureStatusView() {
             <span className="micro-badge micro-badge-lime">1:1 Schema Parity</span>
           </div>
 
-          <div style={{ overflowX: 'auto' }}>
+          <div className="pipeline-table-wrap fx-scroll">
             <table className="pipeline-table">
               <thead>
                 <tr>
@@ -229,31 +229,43 @@ export function ArchitectureStatusView() {
             <span className="micro-badge micro-badge-lime">Rp 0 Forever</span>
           </div>
 
-          <p style={{ margin: '0 0 14px 0', fontSize: '0.86rem', color: 'var(--shell-text-muted)' }}>
+          <p className="prose-card-copy">
             Fokuslexia runs entirely inside the user&apos;s browser. Open Chrome DevTools Network tab
             after initial page load to confirm zero third-party API, analytics, or font CDN calls.
           </p>
 
           <div className="privacy-audit-grid">
             <div className="privacy-audit-tile">
-              <span className="privacy-audit-label">External APIs</span>
+              <div className="privacy-audit-label-row">
+                <span className="privacy-audit-label">External APIs</span>
+                <span className="privacy-audit-dot is-lime" aria-hidden="true" />
+              </div>
               <span className="privacy-audit-value tabular-nums">0</span>
             </div>
             <div className="privacy-audit-tile">
-              <span className="privacy-audit-label">Font CDNs</span>
+              <div className="privacy-audit-label-row">
+                <span className="privacy-audit-label">Font CDNs</span>
+                <span className="privacy-audit-dot is-lime" aria-hidden="true" />
+              </div>
               <span className="privacy-audit-value tabular-nums">0</span>
             </div>
             <div className="privacy-audit-tile">
-              <span className="privacy-audit-label">User Accounts</span>
+              <div className="privacy-audit-label-row">
+                <span className="privacy-audit-label">User Accounts</span>
+                <span className="privacy-audit-dot is-lavender" aria-hidden="true" />
+              </div>
               <span className="privacy-audit-value">None</span>
             </div>
             <div className="privacy-audit-tile">
-              <span className="privacy-audit-label">Pricing Tier</span>
+              <div className="privacy-audit-label-row">
+                <span className="privacy-audit-label">Pricing Tier</span>
+                <span className="privacy-audit-dot is-ink" aria-hidden="true" />
+              </div>
               <span className="privacy-audit-value">Free (Rp 0)</span>
             </div>
           </div>
 
-          <p style={{ margin: '14px 0 0 0', fontSize: '0.78rem', color: 'var(--shell-text-muted)' }}>
+          <p className="privacy-audit-footnote">
             Explicitly out of scope for v0.1: OCR for image-only scanned PDFs, external LLM text
             summarization, cloud sync accounts, and live third-party tab injection prior to the Dec
             1-16 MV3 build.

@@ -4,7 +4,7 @@ import type { ReadingProfile } from '../types/profile';
 import { getSyntheticDocument } from '../data/syntheticDocuments';
 import { evaluatePdfHeuristics, PDF_HEURISTIC_THRESHOLDS } from '../lib/pdfHeuristics';
 import { BeforeDocumentPane } from '../components/BeforeDocumentPane';
-import { CheckCircleIcon, PdfFallbackIcon } from '../components/Icons';
+import { CheckCircleIcon, PdfFallbackIcon, ShieldLocalIcon } from '../components/Icons';
 import { Module5FallbackBanner } from '../components/Module5FallbackBanner';
 import { ReflowReaderPane } from '../components/ReflowReaderPane';
 
@@ -95,7 +95,7 @@ export function PdfFallbackDemoView({
 
   return (
     <>
-      <section className="page-header" style={{ marginBottom: 16 }}>
+      <section className="page-header">
         <div className="page-title-block">
           <h1 className="page-title">PDF Fallback Demo (Module 5)</h1>
           <p className="page-subtitle">
@@ -112,7 +112,7 @@ export function PdfFallbackDemoView({
       </section>
 
       <div className="bento-grid">
-        <div className="bento-col-7" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="bento-col-7 bento-stack">
           <section className="bento-card" aria-labelledby="module5-sim-heading">
             <div className="card-header">
               <div className="card-title-group">
@@ -223,15 +223,15 @@ export function PdfFallbackDemoView({
                 </p>
               </div>
             ) : evaluation.canReflowSafely ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="heuristic-result-stack">
                 <div className="heuristic-verdict-pass" role="status" aria-live="polite">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div className="heuristic-verdict-lead">
                     <CheckCircleIcon />
                     <div>
-                      <strong style={{ display: 'block', fontSize: '0.9rem' }}>
+                      <strong className="heuristic-verdict-title">
                         Heuristics Passed: Linear Reflow Enabled
                       </strong>
-                      <span style={{ fontSize: '0.82rem' }}>{evaluation.bannerMessage}</span>
+                      <span className="heuristic-verdict-body">{evaluation.bannerMessage}</span>
                     </div>
                   </div>
                   <span className="micro-badge micro-badge-lime">Pipeline B Active</span>
@@ -248,7 +248,7 @@ export function PdfFallbackDemoView({
                 />
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="heuristic-result-stack">
                 {!returnedToNative ? (
                   <Module5FallbackBanner
                     metrics={metrics}
@@ -256,19 +256,13 @@ export function PdfFallbackDemoView({
                     onReturnToNative={() => setReturnedToNative(true)}
                   />
                 ) : (
-                  <div
-                    className="ui-state-box"
-                    role="status"
-                    aria-live="polite"
-                    style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', padding: '14px 16px' }}
-                  >
+                  <div className="native-return-strip" role="status" aria-live="polite">
                     <span>
                       <strong>Native Viewer Active:</strong> User returned safely without corrupted text reflow.
                     </span>
                     <button
                       type="button"
-                      className="secondary-light-btn"
-                      style={{ minHeight: 38, padding: '6px 12px', fontSize: '0.8rem' }}
+                      className="secondary-light-btn is-compact"
                       onClick={() => setReturnedToNative(false)}
                     >
                       Show Fallback Banner Again
@@ -286,14 +280,19 @@ export function PdfFallbackDemoView({
           </section>
         </div>
 
-        <aside className="bento-col-5" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <aside className="bento-col-5 bento-stack">
           <section className="bento-card-dark" data-dark-surface="" aria-labelledby="module5-rules-heading">
             <div className="card-header">
-              <div>
-                <h2 id="module5-rules-heading" className="card-title">
-                  Module 5 Decision Rules
-                </h2>
-                <p className="card-subtitle">Live evaluation of safety checks before PDF reflow</p>
+              <div className="card-title-group">
+                <span className="card-icon-badge" aria-hidden="true">
+                  <ShieldLocalIcon />
+                </span>
+                <div>
+                  <h2 id="module5-rules-heading" className="card-title">
+                    Module 5 Decision Rules
+                  </h2>
+                  <p className="card-subtitle">Live evaluation of safety checks before PDF reflow</p>
+                </div>
               </div>
             </div>
 
@@ -339,15 +338,22 @@ export function PdfFallbackDemoView({
           </section>
 
           <section className="bento-card" aria-labelledby="why-module5-heading">
-            <h2 id="why-module5-heading" className="card-title" style={{ marginBottom: 8 }}>
-              Why Safe Fallback Matters for Civic PDFs
-            </h2>
-            <p style={{ margin: '0 0 10px 0', fontSize: '0.88rem', color: 'var(--shell-text-muted)' }}>
+            <div className="card-header">
+              <div className="card-title-group">
+                <span className="card-icon-badge" aria-hidden="true">
+                  <PdfFallbackIcon />
+                </span>
+                <h2 id="why-module5-heading" className="card-title">
+                  Why Safe Fallback Matters for Civic PDFs
+                </h2>
+              </div>
+            </div>
+            <p className="prose-card-copy">
               Indonesian public-service circulars, tax guides, and hospital forms frequently ship as
               flat raster scans or multi-column tables. Forcing naive text extraction produces broken
               sentence order that increases cognitive load for dyslexic and ADHD readers.
             </p>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--shell-text-muted)' }}>
+            <p className="prose-card-copy">
               Module 5 inspects text density and layout variance locally before reflowing, giving users
               a calm explanation and a single-click return to the unmodified native PDF viewer.
             </p>

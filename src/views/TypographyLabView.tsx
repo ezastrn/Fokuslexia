@@ -134,7 +134,7 @@ export function TypographyLabView({
       </section>
 
       <div className="bento-grid">
-        <div className="bento-col-7" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div className="bento-col-7 bento-stack">
           <section className="bento-card" aria-labelledby="lab-input-heading">
             <div className="card-header">
               <div className="card-title-group">
@@ -155,12 +155,12 @@ export function TypographyLabView({
               </span>
             </div>
 
-            <label htmlFor="local-paste-input" className="slider-label" style={{ display: 'block', marginBottom: 6 }}>
+            <label htmlFor="local-paste-input" className="slider-label lab-field-label">
               Source passage (processed locally in browser memory)
             </label>
             <textarea
               id="local-paste-input"
-              className="lab-textarea"
+              className="lab-textarea fx-scroll"
               value={rawText}
               onChange={(event) => setRawText(event.target.value)}
               placeholder="Paste any public-service notice, circular, or study paragraph here..."
@@ -170,24 +170,21 @@ export function TypographyLabView({
               <div className="lab-btn-group">
                 <button
                   type="button"
-                  className="secondary-light-btn"
-                  style={{ minHeight: 38, padding: '6px 12px', fontSize: '0.8rem' }}
+                  className="secondary-light-btn is-compact"
                   onClick={() => triggerSampleLoad(DEFAULT_LAB_TEXT_ID)}
                 >
                   Load Indonesian Sample
                 </button>
                 <button
                   type="button"
-                  className="secondary-light-btn"
-                  style={{ minHeight: 38, padding: '6px 12px', fontSize: '0.8rem' }}
+                  className="secondary-light-btn is-compact"
                   onClick={() => triggerSampleLoad(DEFAULT_LAB_TEXT_EN)}
                 >
                   Load English Sample
                 </button>
                 <button
                   type="button"
-                  className="secondary-light-btn"
-                  style={{ minHeight: 38, padding: '6px 12px', fontSize: '0.8rem' }}
+                  className="secondary-light-btn is-compact"
                   onClick={() => setRawText('')}
                   disabled={charCount === 0}
                 >
@@ -200,7 +197,12 @@ export function TypographyLabView({
             </div>
           </section>
 
-          <section className="bento-card" aria-label="Local reflow preview">
+          <section
+            className={`bento-card ${
+              !isRecalculating && !isOverLimit && trimmedLength > 0 ? 'bento-card-flush' : ''
+            }`}
+            aria-label="Local reflow preview"
+          >
             {isRecalculating ? (
               <div className="ui-state-box is-loading" role="status" aria-live="polite">
                 <h3 className="ui-state-title">Recalculating local reflow surface...</h3>
@@ -251,7 +253,7 @@ export function TypographyLabView({
           </section>
         </div>
 
-        <aside className="bento-col-5" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <aside className="bento-col-5 bento-stack">
           <ControlPanel
             profile={profile}
             activePresetId={activePresetId}
