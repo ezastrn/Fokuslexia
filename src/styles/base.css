@@ -126,7 +126,7 @@ textarea:disabled,
   opacity: 0.5;
 }
 
-/* High-contrast keyboard focus rings across light and dark surfaces (R-32) */
+/* High-contrast keyboard focus rings across light, dark, and lime surfaces (R-32) */
 :focus-visible {
   outline: 2px solid var(--shell-text-primary);
   outline-offset: 2px;
@@ -136,6 +136,12 @@ textarea:disabled,
 [data-dark-surface]:focus-visible {
   outline: 2px solid var(--accent-lime);
   outline-offset: 2px;
+}
+
+.privacy-card :focus-visible,
+.privacy-card:focus-visible {
+  outline: 2.5px solid var(--shell-frame);
+  outline-offset: 3px;
 }
 
 .tabular-nums {
@@ -163,14 +169,18 @@ textarea:disabled,
   border-radius: var(--radius-pill);
   background-color: var(--accent-lime);
   color: var(--shell-text-primary);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  transform: translateY(-150%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  transform: translateY(-160%);
   transition: transform var(--motion-fast);
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: translateY(0);
+  outline: 2.5px solid var(--shell-white);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

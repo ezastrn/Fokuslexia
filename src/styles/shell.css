@@ -7,7 +7,7 @@
   background-color: var(--shell-frame);
 }
 
-/* Sticky desktop rail keeps primary navigation and the local-privacy card above the fold. */
+/* Sticky desktop rail mirrors the reference dark frame and keeps privacy controls visible. */
 .sidebar {
   position: sticky;
   top: var(--frame-padding);
@@ -18,27 +18,27 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px 8px 8px 8px;
+  padding: 18px 10px 10px 10px;
   color: var(--shell-white);
 }
 
 .sidebar-top {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 .brand-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 8px;
+  padding: 0 10px;
 }
 
 .brand-mark-group {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .brand-wordmark-wrap {
@@ -48,7 +48,7 @@
 }
 
 .brand-wordmark {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--shell-white);
@@ -74,51 +74,47 @@
   color: var(--shell-white);
 }
 
-.sidebar-nav-section-label {
-  margin: 0 0 8px 14px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--shell-nav-muted);
-}
-
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .nav-item {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px 15px;
   border: 0;
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--shell-nav-text);
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   font-weight: 500;
   text-align: left;
-  transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+  transition: background-color var(--m-out) var(--ease-ui), color var(--m-out) var(--ease-ui),
+    transform var(--m-press) var(--ease-ui);
 }
 
 .nav-item:hover {
   background-color: rgba(255, 255, 255, 0.08);
   color: var(--shell-white);
+  transition-duration: var(--m-in), var(--m-in), var(--m-press);
 }
 
 .nav-item:active {
   background-color: rgba(255, 255, 255, 0.13);
-  transform: scale(0.99);
+  transform: scale(0.985);
 }
 
 .nav-item.is-active {
   background-color: var(--shell-white);
   color: var(--shell-text-primary);
   font-weight: 600;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.38);
 }
 
 .nav-item.is-active:hover {
@@ -129,7 +125,7 @@
 .nav-item-leading {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -149,20 +145,20 @@
   border-radius: var(--radius-pill);
   background-color: var(--accent-lime);
   color: var(--shell-text-primary);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .privacy-card {
-  margin-top: 18px;
-  padding: 18px 16px 16px 16px;
+  margin-top: 20px;
+  padding: 20px 18px 18px 18px;
   border-radius: var(--radius-callout);
   background-color: var(--accent-lime);
   color: var(--shell-text-primary);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 
 .privacy-card-header {
@@ -173,7 +169,7 @@
 
 .privacy-card-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -181,8 +177,8 @@
 
 .privacy-card-body {
   margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: 0.8125rem;
+  line-height: 1.48;
   color: #1f221a;
 }
 
@@ -191,9 +187,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background-color: rgba(20, 21, 24, 0.08);
+  padding: 8px 11px;
+  border-radius: 12px;
+  background-color: rgba(21, 22, 26, 0.085);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--shell-text-primary);
@@ -207,17 +203,21 @@
   border-radius: var(--radius-pill);
   background-color: var(--shell-frame);
   color: var(--shell-white);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  transition: background-color var(--motion-fast), transform var(--motion-fast);
+  transition: background-color var(--m-out) var(--ease-ui), transform var(--m-press) var(--ease-ui);
 }
 
-.privacy-card-btn:hover {
-  background-color: #282b32;
+@media (hover: hover) and (pointer: fine) {
+  .privacy-card-btn:hover {
+    background-color: #292c34;
+    transform: translateY(-1px);
+    transition-duration: var(--m-in), var(--m-press);
+  }
 }
 
 .privacy-card-btn:active {
-  transform: scale(0.985);
+  transform: translateY(1px) scale(0.985);
 }
 
 .workspace-canvas {
@@ -226,10 +226,10 @@
   min-height: calc(100vh - (var(--frame-padding) * 2));
   border-radius: var(--radius-workspace);
   background-color: var(--shell-canvas);
-  padding: 16px 24px 16px 24px;
+  padding: 22px 30px 22px 30px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .workspace-main {
@@ -243,15 +243,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 46px;
+  gap: 14px;
+  min-height: 48px;
   flex-wrap: wrap;
 }
 
 .utility-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -259,59 +259,84 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--shell-border);
+  border: 0;
   background-color: var(--shell-card);
   color: var(--shell-text-primary);
-  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+  box-shadow: var(--shadow-pill);
+  transition: background-color var(--m-out) var(--ease-ui), transform var(--m-press) var(--ease-ui);
 }
 
 .mobile-menu-btn:hover {
-  background-color: #f9fafb;
-  border-color: var(--shell-border-control);
+  background-color: #fafbfc;
 }
 
-.status-pill {
+/* Open canvas-level profile identity mirrors the reference header without heavy pill clutter. */
+.utility-identity {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 42px;
-  padding: 5px 14px 5px 6px;
-  border-radius: var(--radius-pill);
-  background-color: var(--shell-card);
-  border: 1px solid var(--shell-border);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--shell-text-primary);
-  flex-wrap: wrap;
+  gap: 12px;
   min-width: 0;
 }
 
+.utility-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--shell-card);
+  color: var(--shell-text-primary);
+  box-shadow: var(--shadow-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.utility-identity-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.utility-identity-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.utility-identity-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--shell-text-primary);
+  line-height: 1.2;
+}
+
+.utility-identity-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--shell-text-secondary);
+  line-height: 1.25;
+}
+
 .status-pill-tag {
-  padding: 5px 11px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   background-color: var(--accent-lavender);
   color: var(--shell-text-primary);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
-}
-
-.status-pill-sep {
-  color: var(--shell-text-muted);
-}
-
-.status-pill-muted {
-  color: var(--shell-text-muted);
 }
 
 .utility-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -319,102 +344,117 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--shell-border);
+  border: 0;
   background-color: var(--shell-card);
   color: var(--shell-text-primary);
-  transition: background-color var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast);
+  box-shadow: var(--shadow-pill);
+  transition: background-color var(--m-out) var(--ease-ui), box-shadow var(--m-out) var(--ease-ui),
+    transform var(--m-press) var(--ease-ui);
 }
 
-.icon-circle-btn:hover {
-  background-color: #f9fafb;
-  border-color: var(--shell-border-control);
+@media (hover: hover) and (pointer: fine) {
+  .icon-circle-btn:hover {
+    background-color: #ffffff;
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+    transition-duration: var(--m-in), var(--m-in), var(--m-press);
+  }
 }
 
 .icon-circle-btn:active {
-  transform: scale(0.97);
+  transform: translateY(1px) scale(0.97);
 }
 
 .page-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .page-title-block {
+  flex: 1 1 320px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
   min-width: 0;
 }
 
 .page-title {
   margin: 0;
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.032em;
   line-height: 1.12;
   color: var(--shell-text-primary);
 }
 
 .page-subtitle {
   margin: 0;
-  max-width: 64ch;
+  max-width: 66ch;
   text-wrap: balance;
-  font-size: 0.855rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  color: var(--shell-text-muted-canvas);
+  color: var(--shell-text-secondary);
 }
 
 .segmented-control {
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 5px;
   border-radius: var(--radius-pill);
   background-color: var(--shell-card);
-  border: 1px solid var(--shell-border);
-  gap: 2px;
+  box-shadow: var(--shadow-pill);
+  gap: 3px;
 }
 
-/* Secondary tray switches use elevated white active pills instead of competing black fills. */
+/* Secondary tray switches lift cleanly in white inside a soft recessed track. */
 .segmented-control.is-tray {
   background-color: var(--shell-tray);
-  border-color: transparent;
+  box-shadow: none;
+  padding: 4px;
 }
 
 .segmented-btn {
   min-height: 36px;
-  padding: 6px 14px;
+  padding: 7px 15px;
   border: 0;
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--shell-text-muted);
-  font-size: 0.8125rem;
+  font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+  transition: background-color var(--m-out) var(--ease-ui), color var(--m-out) var(--ease-ui),
+    box-shadow var(--m-out) var(--ease-ui), transform var(--m-press) var(--ease-ui);
 }
 
 .segmented-btn:hover {
   color: var(--shell-text-primary);
-  background-color: rgba(20, 21, 24, 0.05);
+  background-color: rgba(21, 22, 26, 0.045);
+  transition-duration: var(--m-in);
+}
+
+.segmented-btn:active {
+  transform: scale(0.98);
 }
 
 .segmented-btn.is-active {
   background-color: var(--shell-frame);
   color: var(--shell-white);
+  box-shadow: var(--shadow-active);
 }
 
 .segmented-control.is-tray .segmented-btn.is-active {
   background-color: var(--shell-card);
   color: var(--shell-text-primary);
-  box-shadow: var(--shell-shadow-active);
+  box-shadow: var(--shadow-active);
 }
 
 .bento-grid {
@@ -468,13 +508,14 @@
   min-width: 0;
 }
 
-/* Crisp border-only elevation over cool canvas avoids muddy ghost shadows. */
+/* Soft, pillowy bento cards with subtle layered elevation and gentle edges. */
 .bento-card {
   background-color: var(--shell-card);
   border: 1px solid var(--shell-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
+  padding: 22px 24px;
   color: var(--shell-text-primary);
+  box-shadow: var(--shadow-card);
 }
 
 .bento-card-flush {
@@ -486,28 +527,29 @@
   background-color: var(--shell-surface-dark);
   border: 1px solid var(--shell-surface-dark-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
+  padding: 22px 24px;
   color: var(--shell-white);
+  box-shadow: var(--shadow-dark-card);
 }
 
 .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .card-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
 }
 
 .card-icon-badge {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-pill);
   background-color: var(--shell-tray);
   color: var(--shell-text-primary);
@@ -524,17 +566,17 @@
 
 .card-title {
   margin: 0;
-  font-size: 0.975rem;
+  font-size: 1.04rem;
   font-weight: 600;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.02em;
   line-height: 1.24;
 }
 
 .card-subtitle {
   margin: 2px 0 0 0;
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--shell-text-muted);
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
 .bento-card-dark .card-subtitle {
@@ -545,7 +587,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
   font-size: 0.73rem;
   font-weight: 700;
@@ -577,7 +619,7 @@
   position: fixed;
   inset: 0;
   z-index: 150;
-  background-color: rgba(20, 21, 24, 0.56);
+  background-color: rgba(21, 22, 26, 0.52);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -592,9 +634,9 @@
   border-radius: var(--radius-card);
   background-color: var(--shell-card);
   border: 1px solid var(--shell-border);
-  padding: 24px;
+  padding: 26px;
   color: var(--shell-text-primary);
-  box-shadow: 0 24px 52px rgba(20, 21, 24, 0.24);
+  box-shadow: 0 28px 60px -16px rgba(20, 21, 24, 0.28);
 }
 
 .modal-header {
@@ -608,15 +650,15 @@
 .modal-title {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 
 .modal-intro {
   margin: 0 0 14px 0;
-  color: var(--shell-text-muted);
+  color: var(--shell-text-secondary);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.52;
 }
 
 .modal-close-btn {
@@ -630,7 +672,7 @@
   border: 0;
   background-color: var(--shell-tray);
   color: var(--shell-text-primary);
-  transition: background-color var(--motion-fast);
+  transition: background-color var(--m-out) var(--ease-ui), transform var(--m-press) var(--ease-ui);
 }
 
 .modal-close-btn:hover {
@@ -643,7 +685,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .modal-list-item {
@@ -651,10 +693,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-inner);
+  padding: 13px 16px;
+  border-radius: 16px;
   background-color: var(--shell-card-subtle);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
 }
 
 .kbd-chip {
@@ -662,8 +704,8 @@
   align-items: center;
   justify-content: center;
   padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--shell-border-control);
+  border-radius: 9px;
+  border: 1px solid var(--shell-border-control-subtle);
   background-color: var(--shell-card);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -674,15 +716,15 @@
 
 .workspace-footer {
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--shell-border);
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 21, 24, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 0.76rem;
-  color: var(--shell-text-muted-canvas);
+  font-size: 0.77rem;
+  color: var(--shell-text-secondary);
 }
 
 .drawer-backdrop {
@@ -708,6 +750,7 @@
     display: inline-flex;
   }
 
+  /* Hide off-canvas drawer cleanly from viewport geometry and tab order while closed. */
   .sidebar {
     position: fixed;
     top: 0;
@@ -719,12 +762,17 @@
     padding: 20px 14px;
     background-color: var(--shell-frame);
     transform: translateX(-105%);
-    transition: transform var(--motion-fast);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--m-slide) var(--ease-ui), visibility 0s linear var(--m-slide);
     overflow-y: auto;
   }
 
   .sidebar.is-open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform var(--m-slide) var(--ease-ui), visibility 0s linear 0s;
   }
 
   .sidebar-close-btn {
@@ -736,11 +784,11 @@
     position: fixed;
     inset: 0;
     z-index: 130;
-    background-color: rgba(20, 21, 24, 0.54);
+    background-color: rgba(21, 22, 26, 0.52);
   }
 
   .workspace-canvas {
-    border-radius: 22px;
+    border-radius: 24px;
     padding: 16px 16px 18px 16px;
   }
 }
@@ -753,7 +801,7 @@
   .utility-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
   }
 
   .utility-left {
@@ -762,15 +810,7 @@
     align-items: center;
   }
 
-  .status-pill {
-    flex: 1;
-    padding: 6px 12px 6px 7px;
-    border-radius: 18px;
-    gap: 4px 8px;
-    font-size: 0.76rem;
-  }
-
-  .status-pill-sep {
+  .utility-avatar {
     display: none;
   }
 
@@ -785,20 +825,21 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .utility-right .segmented-btn {
-    padding: 6px 8px;
-    font-size: 0.76rem;
+  .segmented-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
     text-align: center;
   }
 
   .page-title {
-    font-size: 1.55rem;
+    font-size: 1.65rem;
   }
 
   .bento-card,
   .bento-card-dark {
-    padding: 16px;
-    border-radius: 20px;
+    padding: 18px;
+    border-radius: 22px;
   }
 
   .bento-card-flush {

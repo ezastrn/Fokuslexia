@@ -1,63 +1,77 @@
-/* Layer 1: Dual-Layer Calm Bento Shell tokens (adapted from DESIGN.md) */
+/* Layer 1: Dual-Layer Calm Bento Shell tokens (aligned to DESIGN.md & soft bento reference) */
 :root {
-  --shell-frame: #18191c;
-  --shell-surface-dark: #1c1d22;
+  --shell-frame: #191a1e;
+  --shell-surface-dark: #1b1c21;
   --shell-surface-dark-elevated: #262830;
-  --shell-surface-dark-hover: #2f323c;
-  --shell-surface-dark-border: rgba(255, 255, 255, 0.08);
-  --shell-canvas: #e9eaee;
+  --shell-surface-dark-hover: #30333d;
+  --shell-surface-dark-border: rgba(255, 255, 255, 0.07);
+  --shell-canvas: #e6e7eb;
   --shell-card: #ffffff;
-  --shell-card-subtle: #f5f6f8;
-  --shell-tray: #eff0f4;
-  --shell-border: rgba(20, 21, 24, 0.06);
-  --shell-border-subtle: rgba(20, 21, 24, 0.085);
-  --shell-border-control: #8a8f9b;
-  --shell-border-control-subtle: #808592;
-  --shell-shadow-pill: 0 1px 2px rgba(20, 21, 24, 0.06);
-  --shell-shadow-active: 0 2px 6px rgba(20, 21, 24, 0.08);
-  --shell-text-primary: #141518;
+  --shell-card-subtle: #f4f5f8;
+  --shell-tray: #eff0f5;
+  --shell-border: rgba(20, 21, 24, 0.045);
+  --shell-border-subtle: rgba(20, 21, 24, 0.08);
+  --shell-border-control: #8b909d;
+  --shell-border-control-subtle: rgba(20, 21, 24, 0.14);
+
+  /* Layered ambient shadows keep surfaces calm, floating gently without harsh edges. */
+  --shadow-card: 0 1px 2px rgba(20, 21, 24, 0.025), 0 10px 28px -12px rgba(20, 21, 24, 0.065);
+  --shadow-card-hover: 0 2px 6px rgba(20, 21, 24, 0.04), 0 16px 36px -14px rgba(20, 21, 24, 0.11);
+  --shadow-dark-card: 0 2px 6px rgba(10, 11, 14, 0.12), 0 16px 36px -14px rgba(10, 11, 14, 0.24);
+  --shadow-pill: 0 1px 3px rgba(20, 21, 24, 0.04), 0 6px 18px -8px rgba(20, 21, 24, 0.07);
+  --shadow-active: 0 2px 8px -2px rgba(20, 21, 24, 0.12);
+
+  /* Text tokens verified >= 7:1 AAA for readable copy and >= 4.5:1 AA for metadata */
+  --shell-text-primary: #15161a;
+  --shell-text-secondary: #434752;
   --shell-text-muted: #565a66;
-  --shell-text-muted-canvas: #525663;
-  --shell-nav-text: #c4c8d4;
-  --shell-nav-muted: #9499a6;
-  --shell-dark-muted: #b8bdcb;
+  --shell-text-muted-canvas: #434752;
+  --shell-nav-text: #c7cbd6;
+  --shell-nav-muted: #989dab;
+  --shell-dark-muted: #bcc1cf;
   --shell-white: #ffffff;
 
-  /* Micro-accents: always paired with dark ink #141518 for >= 10:1 WCAG AAA contrast */
+  /* Micro-accents: always paired with dark ink #15161A for >= 10:1 WCAG AAA contrast */
   --accent-lime: #d7f561;
   --accent-lime-hover: #c9eb48;
+  --accent-lime-deep: #b8dc35;
   --accent-lavender: #c5b8ff;
+  --accent-lavender-soft: #ebe6ff;
   --accent-lavender-hover: #b4a4ff;
-  --accent-lavender-track: #8b7be8;
+  --accent-lavender-track: #a796f8;
 
-  /* Semantic state tokens (verified >= 4.5:1 text and >= 3:1 borders) */
+  /* Semantic state tokens (verified >= 4.5:1 text and soft approachable framing) */
   --status-warn-bg: #fef3c7;
-  --status-warn-surface: #fffbeb;
-  --status-warn-fg: #92400e;
-  --status-warn-border: #b45309;
+  --status-warn-surface: #fef9ea;
+  --status-warn-fg: #853a0c;
+  --status-warn-border: rgba(180, 83, 9, 0.3);
   --status-warn-dark: #fbbf24;
   --status-error-bg: #fef2f2;
   --status-error-fg: #991b1b;
-  --status-error-border: #dc2626;
+  --status-error-border: rgba(220, 38, 38, 0.35);
 
-  /* Deliberate radius hierarchy (R-11) */
-  --radius-workspace: 28px;
-  --radius-card: 24px;
-  --radius-callout: 22px;
-  --radius-inner: 16px;
-  --radius-control: 12px;
+  /* Smooth, approachable radius hierarchy */
+  --radius-workspace: 30px;
+  --radius-card: 26px;
+  --radius-callout: 24px;
+  --radius-inner: 20px;
+  --radius-control: 14px;
   --radius-pill: 999px;
 
   --font-shell: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* Motion dial 1: fast 150ms ease-out transitions only, zero ambient loops. */
+  /* Taste motion tokens: snappy hover-in, softer out, tactile press, zero ambient loops. */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-slide: 220ms;
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --motion-fast: 150ms var(--ease-ui);
 
-  --sidebar-width: 248px;
+  --sidebar-width: 246px;
   --frame-padding: 12px;
-  --bento-gap: 16px;
+  --bento-gap: 18px;
 }
 
 /* Layer 2: Strictly scoped Active Reading Surface (--fx-*) tokens */

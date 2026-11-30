@@ -112,7 +112,6 @@ export function AppShell({
           </div>
 
           <nav aria-label="Workspace views">
-            <p className="sidebar-nav-section-label">Workspace</p>
             <div className="sidebar-nav">
               {NAV_ITEMS.map((item) => {
                 const isActive = item.id === activeView;
@@ -179,13 +178,19 @@ export function AppShell({
               <MenuIcon />
             </button>
 
-            <div className="status-pill" aria-label="Prototype transparency status">
-              <span className="status-pill-tag">{activeProfileLabel}</span>
-              <span>Interactive UI Prototype</span>
-              <span className="status-pill-sep" aria-hidden="true">
-                ·
+            <div className="utility-identity" aria-label="Prototype transparency status">
+              <span className="utility-avatar" aria-hidden="true">
+                <ShieldLocalIcon width={19} height={19} />
               </span>
-              <span className="status-pill-muted">Chrome MV3 Build Planned Dec 1-16</span>
+              <div className="utility-identity-copy">
+                <div className="utility-identity-top">
+                  <span className="utility-identity-name">Interactive UI Prototype</span>
+                  <span className="status-pill-tag">{activeProfileLabel}</span>
+                </div>
+                <span className="utility-identity-sub">
+                  Semifinal Preview · Chrome MV3 Build Planned Dec 1-16
+                </span>
+              </div>
             </div>
           </div>
 
