@@ -13,7 +13,12 @@ export function BeforeDocumentPane({
 }: BeforeDocumentPaneProps) {
   const localized = doc.content[language];
   const isPdf = doc.kind !== 'web-article';
-  const compactUrl = doc.simulatedUrl.replace(/^https?:\/\//, '').replace(/^chrome-extension:\/\//, '');
+  const compactSource =
+    doc.kind === 'web-article'
+      ? 'Web Portal'
+      : doc.kind === 'text-pdf'
+        ? 'djp-spt-guide.pdf'
+        : 'scanned-circular.pdf';
 
   return (
     <section className="sim-frame" aria-label={`Native before view of ${localized.title}`}>
@@ -22,7 +27,7 @@ export function BeforeDocumentPane({
           {nativeFallbackActive ? 'Native PDF Viewer' : 'Before: Native'}
         </span>
         <span className="sim-url-pill" title={doc.simulatedUrl}>
-          {compactUrl}
+          {compactSource}
         </span>
       </div>
 
@@ -41,11 +46,7 @@ export function BeforeDocumentPane({
                   return <h4 key={block.id}>{block.text}</h4>;
                 }
                 if (block.tag === 'li') {
-                  return (
-                    <p key={block.id} style={{ paddingLeft: 10 }}>
-                      - {block.text}
-                    </p>
-                  );
+                  return <p key={block.id}>- {block.text}</p>;
                 }
                 return <p key={block.id}>{block.text}</p>;
               })}

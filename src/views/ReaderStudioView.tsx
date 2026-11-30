@@ -106,6 +106,9 @@ export function ReaderStudioView({
             aria-checked={fokuslexiaEnabled}
             onClick={handleToggleMaster}
           >
+            <span className="master-toggle-track" aria-hidden="true">
+              <span className="master-toggle-knob" />
+            </span>
             <span>Fokuslexia</span>
             <span className="master-toggle-pill">{fokuslexiaEnabled ? 'ON' : 'OFF'}</span>
           </button>
@@ -147,13 +150,6 @@ export function ReaderStudioView({
             </div>
 
             <div className="studio-stage-actions">
-              <span className="micro-badge micro-badge-lavender">
-                {activeDoc.kind === 'web-article'
-                  ? 'Pipeline A: HTML'
-                  : activeDoc.kind === 'text-pdf'
-                    ? 'Pipeline B: Text PDF'
-                    : 'Module 5: Scanned PDF'}
-              </span>
               <div className="segmented-control is-tray" role="group" aria-label="Synthetic document language">
                 <button
                   type="button"
