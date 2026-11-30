@@ -1,23 +1,26 @@
 /* Layer 1: Dual-Layer Calm Bento Shell tokens (adapted from DESIGN.md) */
 :root {
   --shell-frame: #18191c;
-  --shell-surface-dark: #1f2126;
-  --shell-surface-dark-elevated: #292c33;
-  --shell-surface-dark-hover: #2d3139;
+  --shell-surface-dark: #1c1d22;
+  --shell-surface-dark-elevated: #262830;
+  --shell-surface-dark-hover: #2f323c;
   --shell-surface-dark-border: rgba(255, 255, 255, 0.08);
-  --shell-canvas: #ecedf0;
+  --shell-canvas: #e9eaee;
   --shell-card: #ffffff;
   --shell-card-subtle: #f5f6f8;
-  --shell-tray: #f1f2f5;
-  --shell-border: rgba(20, 21, 24, 0.065);
-  --shell-border-subtle: rgba(20, 21, 24, 0.08);
-  --shell-border-control: #858a96;
-  --shell-border-control-canvas: #767b87;
-  --shell-shadow-card: 0 1px 2px rgba(20, 21, 24, 0.03), 0 10px 28px rgba(20, 21, 24, 0.03);
-  --shell-shadow-pill: 0 2px 10px rgba(20, 21, 24, 0.045);
+  --shell-tray: #eff0f4;
+  --shell-border: rgba(20, 21, 24, 0.06);
+  --shell-border-subtle: rgba(20, 21, 24, 0.085);
+  --shell-border-control: #8a8f9b;
+  --shell-border-control-subtle: #808592;
+  --shell-shadow-pill: 0 1px 2px rgba(20, 21, 24, 0.06);
+  --shell-shadow-active: 0 2px 6px rgba(20, 21, 24, 0.08);
   --shell-text-primary: #141518;
-  --shell-text-muted: #585c67;
-  --shell-nav-text: #c2c6d0;
+  --shell-text-muted: #565a66;
+  --shell-text-muted-canvas: #525663;
+  --shell-nav-text: #c4c8d4;
+  --shell-nav-muted: #9499a6;
+  --shell-dark-muted: #b8bdcb;
   --shell-white: #ffffff;
 
   /* Micro-accents: always paired with dark ink #141518 for >= 10:1 WCAG AAA contrast */
@@ -25,31 +28,36 @@
   --accent-lime-hover: #c9eb48;
   --accent-lavender: #c5b8ff;
   --accent-lavender-hover: #b4a4ff;
+  --accent-lavender-track: #8b7be8;
 
   /* Semantic state tokens (verified >= 4.5:1 text and >= 3:1 borders) */
   --status-warn-bg: #fef3c7;
+  --status-warn-surface: #fffbeb;
   --status-warn-fg: #92400e;
   --status-warn-border: #b45309;
+  --status-warn-dark: #fbbf24;
   --status-error-bg: #fef2f2;
   --status-error-fg: #991b1b;
   --status-error-border: #dc2626;
 
   /* Deliberate radius hierarchy (R-11) */
-  --radius-workspace: 30px;
-  --radius-card: 26px;
-  --radius-callout: 24px;
-  --radius-inner: 18px;
+  --radius-workspace: 28px;
+  --radius-card: 24px;
+  --radius-callout: 22px;
+  --radius-inner: 16px;
   --radius-control: 12px;
   --radius-pill: 999px;
 
   --font-shell: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* Motion dial 1: fast 150ms transitions only, zero ambient loops. */
-  --motion-fast: 150ms ease-out;
+  /* Motion dial 1: fast 150ms ease-out transitions only, zero ambient loops. */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-fast: 150ms var(--ease-ui);
 
-  --sidebar-width: 262px;
-  --frame-padding: 14px;
+  --sidebar-width: 248px;
+  --frame-padding: 12px;
+  --bento-gap: 16px;
 }
 
 /* Layer 2: Strictly scoped Active Reading Surface (--fx-*) tokens */

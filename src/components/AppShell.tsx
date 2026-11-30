@@ -85,7 +85,7 @@ export function AppShell({
       />
 
       <aside
-        className={`sidebar ${drawerOpen ? 'is-open' : ''}`}
+        className={`sidebar fx-scroll ${drawerOpen ? 'is-open' : ''}`}
         data-dark-surface=""
         aria-label="Primary workspace navigation"
       >
@@ -203,7 +203,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main id="main-workspace" tabIndex={-1}>
+        <main id="main-workspace" className="workspace-main" tabIndex={-1}>
           {children}
         </main>
 
@@ -222,7 +222,7 @@ export function AppShell({
         title="Zero-Server Privacy Verification"
         onClose={() => setPrivacyOpen(false)}
       >
-        <p style={{ marginBottom: 14, color: 'var(--shell-text-muted)', fontSize: '0.9rem' }}>
+        <p className="modal-intro">
           Fokuslexia is permanently free (Rp 0) with no accounts, no paywalls, and no remote servers.
         </p>
         <ul className="modal-list">
@@ -250,7 +250,7 @@ export function AppShell({
         title="Keyboard Navigation & Focus Shortcuts"
         onClose={() => setShortcutsOpen(false)}
       >
-        <p style={{ marginBottom: 14, color: 'var(--shell-text-muted)', fontSize: '0.9rem' }}>
+        <p className="modal-intro">
           All Focus Mode reading controls and workspace controls support full keyboard operation.
         </p>
         <ul className="modal-list">
