@@ -80,7 +80,7 @@ export function ReflowReaderPane({
 
       <div
         ref={scrollContainerRef}
-        className="reader-surface-canvas"
+        className="reader-surface-canvas fx-scroll"
         data-fx-surface=""
         data-fx-theme={profile.themePreset}
         style={surfaceStyle}
@@ -179,7 +179,7 @@ export function ReflowReaderPane({
       </div>
 
       <div className="reader-surface-footer" aria-live="polite">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <div className="reader-footer-status">
           <span
             className={`micro-badge tabular-nums ${
               profile.focusMode !== 'off' ? 'micro-badge-lavender' : 'micro-badge-neutral'
@@ -190,7 +190,7 @@ export function ReflowReaderPane({
           <span>
             {profile.focusMode === 'off'
               ? 'Select Line or Paragraph Focus Mode to spotlight active text.'
-              : 'Up/Down or J/K: Move · Click/Hover: Focus · Esc: Exit Focus'}
+              : 'Up/Down or J/K: Move · Click/Hover: Focus · Esc: Exit'}
           </span>
         </div>
 

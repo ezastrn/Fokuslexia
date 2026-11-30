@@ -27,7 +27,7 @@ export function BeforeDocumentPane({
       </div>
 
       {doc.kind === 'web-article' ? (
-        <div className="before-portal-body">
+        <div className="before-portal-body fx-scroll">
           <div className="before-portal-ticker">{localized.clutterWidgets.tickerText}</div>
           <div className="before-portal-banner">
             <strong>{localized.clutterWidgets.promoBannerTitle}</strong>
@@ -63,7 +63,7 @@ export function BeforeDocumentPane({
       ) : null}
 
       {doc.kind === 'text-pdf' ? (
-        <div className="before-pdf-stage">
+        <div className="before-pdf-stage fx-scroll">
           <div className="before-pdf-sheet">
             <div className="before-pdf-letterhead">
               <strong>{localized.clutterWidgets.promoBannerTitle}</strong>
@@ -83,7 +83,7 @@ export function BeforeDocumentPane({
       ) : null}
 
       {doc.kind === 'scanned-pdf' ? (
-        <div className="before-pdf-stage">
+        <div className="before-pdf-stage fx-scroll">
           <div className="scanned-pdf-sheet" role="img" aria-label="Simulated scanned PDF raster page with no selectable text layer">
             <div className="scanned-stamp-box">SCAN 150 DPI · IMAGE LAYER ONLY</div>
             <p style={{ margin: '0 0 6px 0', fontWeight: 700, fontSize: '0.84rem' }}>

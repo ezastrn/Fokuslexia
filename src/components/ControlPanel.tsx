@@ -56,7 +56,7 @@ export function ControlPanel({
             </h2>
             <p className="card-subtitle">
               {storageAvailable
-                ? 'Saved locally (1:1 chrome.storage.local)'
+                ? 'Local profile · chrome.storage.local'
                 : 'Session RAM active (storage restricted)'}
             </p>
           </div>
@@ -100,16 +100,10 @@ export function ControlPanel({
       <div className="control-section">
         <div className="control-section-header">
           <h3 className="control-section-label">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <FocusTargetIcon width={15} height={15} />
-              Focus Mode
-            </span>
+            <FocusTargetIcon width={14} height={14} />
+            <span>Focus Mode</span>
           </h3>
-          <span
-            className={`micro-badge ${
-              profile.focusMode !== 'off' ? 'micro-badge-lavender' : 'micro-badge-neutral'
-            }`}
-          >
+          <span className="control-section-state">
             {profile.focusMode === 'off'
               ? 'Inactive'
               : profile.focusMode === 'line'
@@ -136,7 +130,7 @@ export function ControlPanel({
         </div>
 
         {profile.focusMode !== 'off' ? (
-          <div className="slider-control" style={{ marginTop: 4 }}>
+          <div className="slider-control slider-control-spaced">
             <div className="slider-meta">
               <label htmlFor={`${idPrefix}-dim-opacity`} className="slider-label">
                 Inactive Block Opacity
@@ -190,9 +184,11 @@ export function ControlPanel({
         <div className={`slider-grid ${compact ? '' : 'is-single-col'}`}>
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-font-size`} className="slider-label">
-                Font Size
-              </label>
+              <span className="slider-label-group">
+                <label htmlFor={`${idPrefix}-font-size`} className="slider-label">
+                  Font Size
+                </label>
+              </span>
               <span className="slider-value tabular-nums">{profile.fontSizePx}px</span>
             </div>
             <input
@@ -214,9 +210,12 @@ export function ControlPanel({
 
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-line-height`} className="slider-label">
-                Line Height
-              </label>
+              <span className="slider-label-group">
+                <label htmlFor={`${idPrefix}-line-height`} className="slider-label">
+                  Line Height
+                </label>
+                <span className="slider-floor-inline tabular-nums">&gt;=1.5x</span>
+              </span>
               <span
                 className={`slider-value tabular-nums ${
                   profile.lineHeight + 0.0001 < WCAG_FLOORS.lineHeight ? 'is-below-floor' : ''
@@ -240,14 +239,16 @@ export function ControlPanel({
               value={profile.lineHeight}
               onChange={(event) => onUpdateField('lineHeight', Number(event.target.value))}
             />
-            <span className="slider-floor-hint tabular-nums">WCAG floor: 1.50x</span>
           </div>
 
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-letter-spacing`} className="slider-label">
-                Letter Spacing
-              </label>
+              <span className="slider-label-group">
+                <label htmlFor={`${idPrefix}-letter-spacing`} className="slider-label">
+                  Letter
+                </label>
+                <span className="slider-floor-inline tabular-nums">&gt;=0.12em</span>
+              </span>
               <span
                 className={`slider-value tabular-nums ${
                   profile.letterSpacingEm + 0.0001 < WCAG_FLOORS.letterSpacingEm
@@ -273,14 +274,16 @@ export function ControlPanel({
               value={profile.letterSpacingEm}
               onChange={(event) => onUpdateField('letterSpacingEm', Number(event.target.value))}
             />
-            <span className="slider-floor-hint tabular-nums">WCAG floor: 0.12em</span>
           </div>
 
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-word-spacing`} className="slider-label">
-                Word Spacing
-              </label>
+              <span className="slider-label-group">
+                <label htmlFor={`${idPrefix}-word-spacing`} className="slider-label">
+                  Word
+                </label>
+                <span className="slider-floor-inline tabular-nums">&gt;=0.16em</span>
+              </span>
               <span
                 className={`slider-value tabular-nums ${
                   profile.wordSpacingEm + 0.0001 < WCAG_FLOORS.wordSpacingEm
@@ -306,14 +309,20 @@ export function ControlPanel({
               value={profile.wordSpacingEm}
               onChange={(event) => onUpdateField('wordSpacingEm', Number(event.target.value))}
             />
-            <span className="slider-floor-hint tabular-nums">WCAG floor: 0.16em</span>
           </div>
 
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-paragraph-spacing`} className="slider-label">
-                Paragraph Gap
-              </label>
+              <span className="slider-label-group">
+                <label
+                  htmlFor={`${idPrefix}-paragraph-spacing`}
+                  className="slider-label"
+                  title="Paragraph Spacing"
+                >
+                  Para Gap
+                </label>
+                <span className="slider-floor-inline tabular-nums">&gt;=2.0em</span>
+              </span>
               <span
                 className={`slider-value tabular-nums ${
                   profile.paragraphSpacingEm + 0.0001 < WCAG_FLOORS.paragraphSpacingEm
@@ -339,14 +348,16 @@ export function ControlPanel({
               value={profile.paragraphSpacingEm}
               onChange={(event) => onUpdateField('paragraphSpacingEm', Number(event.target.value))}
             />
-            <span className="slider-floor-hint tabular-nums">WCAG floor: 2.0em</span>
           </div>
 
           <div className="slider-control">
             <div className="slider-meta">
-              <label htmlFor={`${idPrefix}-max-width`} className="slider-label">
-                Column Width
-              </label>
+              <span className="slider-label-group">
+                <label htmlFor={`${idPrefix}-max-width`} className="slider-label">
+                  Width
+                </label>
+                <span className="slider-floor-inline tabular-nums">60-70ch</span>
+              </span>
               <span className="slider-value tabular-nums">{profile.maxWidthCh}ch</span>
             </div>
             <input
@@ -364,7 +375,6 @@ export function ControlPanel({
               value={profile.maxWidthCh}
               onChange={(event) => onUpdateField('maxWidthCh', Number(event.target.value))}
             />
-            <span className="slider-floor-hint tabular-nums">BDA optimal: 60-70ch</span>
           </div>
         </div>
       </div>

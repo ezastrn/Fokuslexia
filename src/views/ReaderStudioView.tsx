@@ -130,7 +130,7 @@ export function ReaderStudioView({
         </div>
       </section>
 
-      <div className="bento-grid">
+      <div className="bento-grid is-stretched">
         <section className="bento-card studio-stage-card bento-col-8" aria-label="Document comparison stage">
           <div className="studio-stage-toolbar">
             <div className="card-title-group">
@@ -210,28 +210,13 @@ export function ReaderStudioView({
           )}
 
           {isScannedFallback && returnedToNative ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 10,
-                flexWrap: 'wrap',
-                padding: '10px 14px',
-                borderRadius: 'var(--radius-inner)',
-                backgroundColor: 'var(--shell-canvas)',
-                fontSize: '0.82rem',
-              }}
-              role="status"
-              aria-live="polite"
-            >
+            <div className="native-return-strip" role="status" aria-live="polite">
               <span>
                 Returned cleanly to Native PDF Viewer without modifying or garbling the scanned page.
               </span>
               <button
                 type="button"
-                className="secondary-light-btn"
-                style={{ minHeight: 36, padding: '6px 12px', fontSize: '0.78rem' }}
+                className="secondary-light-btn is-compact"
                 onClick={() => {
                   setReturnedToNative(false);
                   setCompareMode('after');
